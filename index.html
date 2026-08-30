@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sujal FF Tournament</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">⚡ SUJAL <span>FF TOURNAMENT</span></div>
+  <a href="#admin" class="btn ghost">Admin</a>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FREE FIRE COMMUNITY TOURNAMENTS</p>
+    <h1>Play. Compete. <span>Win.</span></h1>
+    <p>Join upcoming tournaments, submit your squad and track your registration.</p>
+    <a class="btn" href="#tournaments">View Tournaments</a>
+  </div>
+</section>
+
+<section id="tournaments" class="section">
+  <div class="section-head"><h2>Upcoming Tournaments</h2><button class="btn ghost" onclick="loadTournaments()">Refresh</button></div>
+  <div id="tournamentGrid" class="grid"></div>
+</section>
+
+<section id="register" class="section card">
+  <h2>Team Registration</h2>
+  <p class="muted">Select a tournament and submit your squad details.</p>
+  <form id="registerForm">
+    <label>Tournament<select id="tournament_id" name="tournament_id" required></select></label>
+    <div class="two">
+      <label>Team name<input name="team_name" required></label>
+      <label>Captain name<input name="captain_name" required></label>
+    </div>
+    <div class="two">
+      <label>Phone<input name="phone" inputmode="tel" required></label>
+      <label>Free Fire UID<input name="ff_uid" required></label>
+    </div>
+    <label>Team members / UIDs<textarea name="members" placeholder="Player 1, UID&#10;Player 2, UID"></textarea></label>
+    <label>Payment reference / UTR (if entry fee applies)<input name="payment_ref"></label>
+    <button class="btn" type="submit">Submit Registration</button>
+    <p id="regMsg" class="msg"></p>
+  </form>
+</section>
+
+<section class="section payment">
+  <div class="card">
+    <h2>Payment</h2>
+    <p class="muted">Use the QR only for tournaments where an entry fee is shown. After payment, submit your transaction reference in the registration form.</p>
+    <img src="payment-qr.jpg" class="qr" alt="Tournament payment QR">
+    <p class="small">Payment verification is manual through the admin panel.</p>
+  </div>
+</section>
+
+<section id="admin" class="section card">
+  <h2>Admin Login</h2>
+  <form id="loginForm" class="login">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p id="loginMsg" class="msg"></p>
+</section>
+
+<section id="dashboard" class="section card hidden">
+  <div class="section-head"><h2>Admin Dashboard</h2><button class="btn ghost" onclick="logout()">Logout</button></div>
+  <div id="stats" class="stats"></div>
+  <h3>Create Tournament</h3>
+  <form id="createForm">
+    <div class="two">
+      <input name="title" placeholder="Tournament name" required>
+      <select name="mode"><option>Squad</option><option>Duo</option><option>Solo</option></select>
+    </div>
+    <div class="two">
+      <input name="map" placeholder="Map (e.g. Bermuda)" required>
+      <input name="entry_fee" type="number" min="0" placeholder="Entry fee ₹">
+    </div>
+    <div class="two">
+      <input name="prize_pool" type="number" min="0" placeholder="Prize pool ₹">
+      <input name="max_teams" type="number" min="1" placeholder="Max teams" value="12">
+    </div>
+    <input name="match_date" type="datetime-local">
+    <button class="btn" type="submit">Create Tournament</button>
+  </form>
+  <h3>Registrations & Payments</h3>
+  <div id="registrations"></div>
+  <h3>Manage Tournaments</h3>
+  <div id="adminTournaments"></div>
+</section>
+</main>
+
+<footer>© 2026 Sujal FF Tournament · Tournament platform</footer>
+<script src="app.js"></script>
+</body>
+</html>

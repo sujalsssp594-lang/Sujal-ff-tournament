@@ -1,0 +1,12 @@
+{
+  "name": "sujal-ff-tournament",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "better-sqlite3": "^12.4.1",
+    "express-session": "^1.18.2",
+    "bcryptjs": "^3.0.2"
+  }
+}
